@@ -166,6 +166,21 @@ export default async function MenuDetail({ params }: { params: { id: string } })
   const priceLabel = itemData.id === 'tain_basshi' ? '定価' : 'モニター価格';
   const monitorCondition = monitorConditionsById[itemData.id];
   const isPriorityMenu = itemData.id === 'futae_maibotsu' || itemData.id === 'mayushita_sekka';
+  const feeQuestions = [
+    {
+      question: `${itemData.name}の表示料金には何が含まれますか？`,
+      answer: '診察料・麻酔代・薬代・院長指名料・消費税を含む金額です。当院で行った手術の抜糸が必要な場合、その抜糸代も含まれます。',
+    },
+    itemData.id === 'mayushita_sekka'
+      ? {
+          question: '眉下切開で脂肪や筋肉を処理すると、追加料金がかかりますか？',
+          answer: '眉下切開の際に、まぶたの厚みに応じて行う脂肪（ROOF・眼窩脂肪）や眼輪筋の処理は、施術料金に含まれます。処理が必要かどうかは診察で判断します。',
+        }
+      : {
+          question: '二重埋没法と一緒に上まぶたの脂肪を取る場合、料金はどうなりますか？',
+          answer: '上まぶたの脂肪取りは希望に応じて追加する別料金の施術です。このページの料金表に、埋没法の料金と脂肪取りの追加料金をそれぞれ掲載しています。併用する場合はカウンセリングで適応と総額をご説明します。',
+        },
+  ];
   const priorityCampaignText = `${itemData.name} ¥${itemData.price.toLocaleString('ja-JP')}`;
   const microscopeColumnLead = itemData.id === 'futae_maibotsu'
     ? '埋没法でも、糸の通し方・結び目・ループ位置を丁寧に確認することが自然さと持続性につながります。'
@@ -357,6 +372,26 @@ export default async function MenuDetail({ params }: { params: { id: string } })
                 <span style={{ fontWeight: 700, color: '#5f5a54' }}>モニター条件：</span>
                 {monitorCondition}
               </p>
+            )}
+            {isPriorityMenu && (
+              <section style={{ marginTop: '1.5rem' }}>
+                <h3>料金に関するよくある質問</h3>
+                {feeQuestions.map(({ question, answer }) => (
+                  <details className="faq-item" key={question}>
+                    <summary className="faq-question">{question}</summary>
+                    <p className="faq-answer">{answer}</p>
+                  </details>
+                ))}
+                <a className="btn btn--outline" href="https://lin.ee/VqhBREq" target="_blank" rel="noopener noreferrer">LINEで施術・費用を相談する</a>
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  '@id': `https://yueclinic.com/menus/${itemData.id}#fee-faq`,
+                  mainEntity: feeQuestions.map(({ question, answer }) => ({
+                    '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+                  })),
+                }) }} />
+              </section>
             )}
           </div>
         )}
