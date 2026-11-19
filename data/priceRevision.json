@@ -1,0 +1,17 @@
+{
+  "effectiveConsultationDate": "2027-02-01",
+  "previousConsultationDeadline": "2027-01-31",
+  "items": {
+    "futae_maibotsu": { "previous": 68000, "current": 86000 },
+    "mayushita_sekka": { "previous": 120000, "current": 150000 },
+    "ura_hamura": { "previous": 140000, "current": 180000 },
+    "ura_dasshi": { "previous": 80000, "current": 100000 },
+    "shita_ganken": { "previous": 100000, "current": 120000 },
+    "omote_hamura": { "previous": 180000, "current": 220000 },
+    "megashira_sekkai": { "previous": 80000, "current": 100000 },
+    "scarless_futae": { "previous": 180000, "current": 200000 },
+    "scarless_ganken": { "previous": 220000, "current": 240000 },
+    "uwamabuta_dasshi_in_futae": { "previous": 20000, "current": 30000 },
+    "ganken_masaki": { "previous": 100000, "current": 120000 }
+  }
+}

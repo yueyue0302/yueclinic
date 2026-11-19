@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PriceRevisionNotice, { PriceRevisionNote } from '../../components/PriceRevisionNotice';
+import { priceRevision } from '../../lib/priceRevision';
 import pricesData from '../../../data/prices.json';
 import menuDetailsData from '../../../data/menuDetails.json';
 import {
@@ -64,7 +66,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: '二重埋没法',
       description: '自然癒着法６点',
       summary: '2点留めや従来の自然癒着法より固定範囲と力の分散を重視。',
-      price: '¥68,000',
+      price: yen(priceRevision.items.futae_maibotsu.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥136,000',
       href: '/menus/futae_maibotsu',
@@ -75,7 +77,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: '二重埋没法',
       description: '希望があれば埋没法に追加可能',
       summary: '腫れぼったさが強い方に、埋没法と同時に追加できます。',
-      price: '¥20,000',
+      price: yen(priceRevision.items.uwamabuta_dasshi_in_futae.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥40,000',
       href: '/menus/futae_maibotsu',
@@ -88,7 +90,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: '切らない眼瞼下垂',
       description: 'ミュラー筋・挙筋腱膜タッキング',
       summary: '切開せず、ミュラー筋と挙筋腱膜を糸でタッキング。眉下切開との組み合わせも相談できます。',
-      price: '¥100,000',
+      price: yen(priceRevision.items.ganken_masaki.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥200,000',
       href: '/menus/ganken_masaki',
@@ -101,7 +103,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: 'クマ取り',
       description: '脂肪取りのみ',
       summary: '目の下のふくらみの原因となる脂肪を、まぶたの裏側から取り除きます。',
-      price: '¥80,000',
+      price: yen(priceRevision.items.ura_dasshi.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥160,000',
       href: '/menus/kuma_tori',
@@ -112,7 +114,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: 'クマ取り',
       description: 'まぶたの裏から脂肪移動',
       summary: '表側を切開せず、脂肪を凹みに移動してクマを改善します。',
-      price: '¥140,000',
+      price: yen(priceRevision.items.ura_hamura.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥280,000',
       href: '/menus/kuma_tori',
@@ -123,7 +125,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: 'クマ取り',
       description: '下眼瞼皮膚除すう術',
       summary: '余った皮膚を切除し、目の下のたるみや小ジワを整えます。',
-      price: '¥100,000',
+      price: yen(priceRevision.items.shita_ganken.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥200,000',
       href: '/menus/kuma_tori',
@@ -134,7 +136,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       parentName: 'クマ取り',
       description: '皮膚切開での脂肪移動＋眼輪筋等処置',
       summary: '皮膚切開で脂肪移動・余剰皮膚・眼輪筋を複合的に整えます。',
-      price: '¥180,000',
+      price: yen(priceRevision.items.omote_hamura.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥360,000',
       href: '/menus/kuma_tori',
@@ -192,7 +194,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       name: '二重全切開',
       description: '通常切開 / スカーレス切開',
       summary: '埋没法では難しい厚み・たるみを切開で整えます。',
-      price: '¥180,000',
+      price: yen(priceRevision.items.scarless_futae.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥270,000',
       href: '/menus/sekkai_ganken',
@@ -202,7 +204,7 @@ const detailedRowsById: Record<string, PriceTableRow[]> = {
       name: '眼瞼下垂',
       description: '通常切開 / スカーレス切開',
       summary: '目の開きに関わる筋肉・腱膜を調整し、眠そうな印象を改善します。',
-      price: '¥220,000',
+      price: yen(priceRevision.items.scarless_ganken.current),
       priceLabel: 'モニター価格',
       usualPrice: '¥330,000',
       href: '/menus/sekkai_ganken',
@@ -366,6 +368,8 @@ export default function PricesTableContent({ includeArchivedRows = false, locale
         </div>
       </div>
 
+      <PriceRevisionNotice locale={locale} />
+
       {visibleCategories.map((category) => (
         <section key={category.id} style={{ marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '1.35rem', color: 'var(--color-button)', marginBottom: '1.2rem' }}>
@@ -405,6 +409,7 @@ export default function PricesTableContent({ includeArchivedRows = false, locale
                         <td className="prices-table__price">
                           <span>{row.price || '—'}</span>
                           {row.priceLabel && <small>{localizedPriceLabel(row.priceLabel)}</small>}
+                          <PriceRevisionNote id={row.id} locale={locale} />
                         </td>
                         <td className="prices-table__usual">
                           {row.usualPrice || '—'}

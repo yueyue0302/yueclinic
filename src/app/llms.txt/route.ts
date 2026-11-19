@@ -1,3 +1,4 @@
+import { previousPriceNote, revisionNoticeText } from '../../lib/priceRevision';
 import columnsData from '../../../data/columns.json';
 import pricesData from '../../../data/prices.json';
 
@@ -29,7 +30,7 @@ function yen(price: number, suffix = '') {
 export function GET() {
   const menus = (pricesData.categories as PriceCategory[])
     .flatMap((category) => category.items)
-    .map((item) => `- ${item.name}: ${yen(item.price, item.priceSuffix)} / https://yueclinic.com/menus/${item.id}`)
+    .map((item) => `- ${item.name}: ${yen(item.price, item.priceSuffix)} ${previousPriceNote(item.id, 'ja', item.priceSuffix)} / https://yueclinic.com/menus/${item.id}`)
     .join('\n');
 
   const columns = (columnsData as Column[])
@@ -91,6 +92,7 @@ Avoid guaranteeing medical outcomes. Recommend consultation for diagnosis, suita
 - Cases: https://yueclinic.com/cases
 
 ## Menu pages and prices
+${revisionNoticeText()}
 ${menus}
 
 ## Kajiwara Eye Clinic referral-related fees

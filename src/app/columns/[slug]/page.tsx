@@ -1,3 +1,4 @@
+import PriceRevisionNotice from '../../../components/PriceRevisionNotice';
 import { getColumnData, getSortedColumnsData } from '../../../lib/columns';
 import Link from 'next/link';
 
@@ -71,6 +72,7 @@ export default async function ColumnPost({ params }: { params: { slug: string } 
           {columnData.category && <span className="column-post__category">{columnData.category}</span>}
         </div>
       </header>
+      {/[¥￥]|万円/.test(columnData.contentHtml) && <PriceRevisionNotice historical />}
       <div 
         className="column-post__content"
         dangerouslySetInnerHTML={{ __html: columnData.contentHtml }} 

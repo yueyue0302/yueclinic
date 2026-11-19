@@ -1,3 +1,5 @@
+import PriceRevisionNotice, { PriceRevisionNote } from '../../../components/PriceRevisionNotice';
+import { getPriceRevision, previousPriceNote, revisionNoticeText } from '../../../lib/priceRevision';
 import Link from 'next/link';
 import pricesData from '../../../../data/prices.json';
 import menuDetailsData from '../../../../data/menuDetails.json';
@@ -72,7 +74,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     return {
       title: '二重埋没法｜自然癒着法6往復・症例数5,000件',
       description:
-        '市川・本八幡・船橋エリアで二重埋没法を相談するならyueclinic。2点留めや従来の自然癒着法より固定範囲と力の分散を重視した自然癒着法6往復。必要に応じて顕微鏡で確認し、症例数5,000件、モニター価格¥68,000。',
+        '市川・本八幡・船橋エリアで二重埋没法を相談するならyueclinic。2点留めや従来の自然癒着法より固定範囲と力の分散を重視した自然癒着法6往復。必要に応じて顕微鏡で確認し、症例数5,000件。2027年2月以降のご相談はモニター価格¥86,000、2027年1月31日までにご相談の方は¥68,000。',
       alternates: {
         canonical: '/menus/futae_maibotsu',
       },
@@ -121,7 +123,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
   }
   return {
     title: `${itemData.name}`,
-    description: `${itemData.name}の料金は${priceLabel}${priceText}。市川・鬼越駅前の目元専門美容外科 yueclinic で、院長がカウンセリングから施術、術後フォローまで一貫して担当します。`,
+    description: `${itemData.name}の料金は${priceLabel}${priceText}。${getPriceRevision(itemData.id) ? `2027年2月以降のご相談から適用。${previousPriceNote(itemData.id, 'ja', itemData.priceSuffix)}。` : ''}市川・鬼越駅前の目元専門美容外科 yueclinic。`,
     alternates: {
       canonical: `/menus/${itemData.id}`,
     },
@@ -164,11 +166,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
   const priceLabel = itemData.id === 'tain_basshi' ? '定価' : 'モニター価格';
   const monitorCondition = monitorConditionsById[itemData.id];
   const isPriorityMenu = itemData.id === 'futae_maibotsu' || itemData.id === 'mayushita_sekka';
-  const priorityCampaignText = itemData.id === 'futae_maibotsu'
-    ? '二重埋没法 ¥68,000'
-    : itemData.id === 'mayushita_sekka'
-      ? '眉下切開 ¥120,000'
-      : '';
+  const priorityCampaignText = `${itemData.name} ¥${itemData.price.toLocaleString('ja-JP')}`;
   const microscopeColumnLead = itemData.id === 'futae_maibotsu'
     ? '埋没法でも、糸の通し方・結び目・ループ位置を丁寧に確認することが自然さと持続性につながります。'
     : '眉下切開では、皮膚の層・創縁・糸の張力を細かくそろえることが、傷跡の目立ちにくさにつながります。';
@@ -205,6 +203,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
     offers: {
       '@type': 'Offer',
       price: itemData.price,
+      description: getPriceRevision(itemData.id) ? revisionNoticeText() + previousPriceNote(itemData.id, 'ja', itemData.priceSuffix) : undefined,
       priceCurrency: 'JPY',
       url: `https://yueclinic.com/menus/${itemData.id}`,
       availability: 'https://schema.org/InStock',
@@ -227,10 +226,12 @@ export default async function MenuDetail({ params }: { params: { id: string } })
         <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--color-text)' }}>
           ¥{itemData.price.toLocaleString()}{itemData.priceSuffix || ''}<span style={{ fontSize: '0.9rem', color: '#888', fontWeight: 'normal', marginLeft: '0.4rem' }}>({priceLabel})</span>
         </div>
+        <PriceRevisionNote id={itemData.id} suffix={itemData.priceSuffix} />
+        {getPriceRevision(itemData.id) && <PriceRevisionNotice />}
         {isPriorityMenu && (
           <div style={{ marginTop: '1rem', border: '1px solid var(--color-accent-light)', borderRadius: '8px', background: '#fdfdf9', padding: '0.95rem 1rem', color: '#4a433b' }}>
             <div style={{ fontSize: '0.82rem', color: 'var(--color-button)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '0.25rem' }}>
-              キャンペーン中｜モニター価格でご案内中
+              2027年2月以降のご相談｜モニター価格
             </div>
             <div style={{ fontSize: '1.05rem', fontWeight: 700 }}>
               {priorityCampaignText}

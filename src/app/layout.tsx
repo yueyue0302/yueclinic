@@ -1,3 +1,4 @@
+import { priceRevision, previousPriceNote, revisionNoticeText, yen } from '../lib/priceRevision';
 import type { Metadata } from 'next';
 import { Noto_Sans_JP } from 'next/font/google';
 import './globals.css';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | yueclinic（ゆえクリニック）',
     default: 'yueclinic（ゆえクリニック）| 鬼越駅前の目元専門美容外科・眼形成',
   },
-  description: '千葉県市川市・鬼越駅徒歩20秒。目元専門の美容外科「yueclinic」公式サイト。二重埋没法¥68,000〜、クマ取り¥80,000〜。院長がカウンセリングから手術、術後フォローまで一貫対応。市川・本八幡・船橋エリアで二重整形・眼瞼下垂・クマ取り・眉下切開を相談できます。',
+  description: '千葉県市川市・鬼越駅徒歩20秒。目元専門の美容外科「yueclinic」公式サイト。院長がカウンセリングから手術、術後フォローまで一貫対応。市川・本八幡・船橋エリアで二重整形・眼瞼下垂・クマ取り・眉下切開を相談できます。',
   keywords: ['二重整形', '埋没法', '千葉', '市川', '美容外科', 'クマ取り', '眼瞼下垂', '眉下切開', '目頭切開', '目尻切開', 'タレ目形成', 'グラマラスライン', '鬼越', '船橋', '本八幡', '京成八幡', '下総中山', 'ゆえクリニック', 'ゆえくりにっく', 'ゆえクリ', 'yueclinic'],
   icons: {
     icon: '/favicon.ico',
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'yueclinic（ゆえクリニック）| 目元専門の美容外科',
-    description: '千葉県市川市・鬼越駅徒歩20秒。目元専門の美容外科。院長一貫対応、ワンプライス制、二重埋没法¥68,000〜。',
+    description: '千葉県市川市・鬼越駅徒歩20秒。目元専門の美容外科。院長一貫対応、ワンプライス制。',
     url: 'https://yueclinic.com',
     siteName: 'yueclinic（ゆえクリニック）',
     locale: 'ja_JP',
@@ -177,7 +178,7 @@ export default function RootLayout({
                   "name": "二重埋没法の料金はいくらですか？",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "当院の二重埋没法はモニター価格¥68,000（通常¥136,000）です。心臓血管外科でも使われるアスフレックス糸を使用し、1年保証付き。針糸代・麻酔代もすべて含まれたコミコミ価格です。"
+                    "text": `当院の二重埋没法はモニター価格${yen(priceRevision.items.futae_maibotsu.current)}（通常¥136,000）です。${previousPriceNote('futae_maibotsu')}。${revisionNoticeText()}心臓血管外科でも使われるアスフレックス糸を使用し、1年保証付き。針糸代・麻酔代もすべて含まれたコミコミ価格です。`
                   }
                 },
                 {
@@ -185,7 +186,7 @@ export default function RootLayout({
                   "name": "クマ取りの料金はいくらですか？",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "経結膜脱脂（脂肪取り）がモニター価格¥80,000。裏ハムラ法¥140,000、表ハムラ法¥180,000など、症状に合わせた複数のプランをご用意しています。"
+                    "text": `経結膜脱脂（脂肪取り）のモニター価格は${yen(priceRevision.items.ura_dasshi.current)}${previousPriceNote('ura_dasshi')}。裏ハムラ法${yen(priceRevision.items.ura_hamura.current)}${previousPriceNote('ura_hamura')}、表ハムラ法${yen(priceRevision.items.omote_hamura.current)}${previousPriceNote('omote_hamura')}。${revisionNoticeText()}`
                   }
                 },
                 {

@@ -1,3 +1,5 @@
+import { priceRevision, yen } from '../../lib/priceRevision';
+
 export type PricesLocale = 'ja' | 'en' | 'zh';
 
 export type TranslatedPriceRow = {
@@ -14,8 +16,8 @@ export const pricePageCopy = {
     eyebrow: '目元専門 yueclinic',
     title: 'メニュー・料金表',
     oneEyeDiscount: '＊片目は３０％off',
-    campaignLabel: 'キャンペーン中｜特別割引額でご案内中',
-    campaignPrices: '二重埋没法 ¥68,000 ／ 眉下切開 ¥120,000',
+    campaignLabel: '2027年2月以降のご相談｜モニター価格',
+    campaignPrices: `二重埋没法 ${yen(priceRevision.items.futae_maibotsu.current)} ／ 眉下切開 ${yen(priceRevision.items.mayushita_sekka.current)}`,
     campaignCondition: '症例写真にご協力いただける方が対象です。適応や条件はカウンセリングで確認します。',
     scrollCue: '右にスクロール →',
     procedureHeader: '施術',
@@ -37,8 +39,8 @@ export const pricePageCopy = {
     eyebrow: 'Eye-focused cosmetic surgery | yueclinic',
     title: 'Treatment & Price List',
     oneEyeDiscount: '* One eye: 30% off',
-    campaignLabel: 'Special discount prices available',
-    campaignPrices: 'Double eyelid suture ¥68,000 / Brow lift ¥120,000',
+    campaignLabel: 'Photo-monitor prices for consultations from February 2027',
+    campaignPrices: `Double eyelid suture ${yen(priceRevision.items.futae_maibotsu.current)} / Brow lift ${yen(priceRevision.items.mayushita_sekka.current)}`,
     campaignCondition:
       'Discounted prices apply to patients who agree to clinical photography. Eligibility and conditions are confirmed during consultation.',
     scrollCue: 'Scroll right →',
@@ -61,8 +63,8 @@ export const pricePageCopy = {
     eyebrow: '眼部整形专科 yueclinic',
     title: '项目与价格表',
     oneEyeDiscount: '＊单眼手术减价30%',
-    campaignLabel: '活动期间｜可享特别优惠价格',
-    campaignPrices: '双眼皮埋线 ¥68,000 ／ 眉下切口提眉术 ¥120,000',
+    campaignLabel: '2027年2月起面诊适用的案例照片优惠价',
+    campaignPrices: `双眼皮埋线 ${yen(priceRevision.items.futae_maibotsu.current)} ／ 眉下切口提眉术 ${yen(priceRevision.items.mayushita_sekka.current)}`,
     campaignCondition: '优惠价格适用于同意配合拍摄案例照片的患者。是否适用及具体条件将在面诊时确认。',
     scrollCue: '向右滑动 →',
     procedureHeader: '手术项目',
