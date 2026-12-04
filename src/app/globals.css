@@ -1119,6 +1119,16 @@ details[open] .faq-question::after {
   aspect-ratio: 320 / 230;
 }
 
+.suture-pattern__cross-section {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 230;
+  box-sizing: border-box;
+  padding-top: 2.4rem;
+  object-fit: contain;
+}
+
 .suture-pattern__tissue {
   fill: #fbf3ef;
 }
@@ -1215,7 +1225,7 @@ details[open] .faq-question::after {
 }
 
 .suture-comparison__key--conjunctiva {
-  background: #247a70;
+  background: #f00;
 }
 
 .suture-comparison__summary {

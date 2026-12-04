@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 type DiagramFrameProps = {
@@ -27,8 +28,6 @@ function DiagramFrame({ titleId, descriptionId, children }: DiagramFrameProps) {
 }
 
 export default function MaibotsuSutureComparison() {
-  const yuePoints = [58, 99, 140, 181, 222, 263];
-
   return (
     <section className="suture-comparison" aria-labelledby="suture-comparison-title">
       <div className="suture-comparison__heading">
@@ -69,19 +68,14 @@ export default function MaibotsuSutureComparison() {
 
         <figure className="suture-pattern suture-pattern--yue">
           <div className="suture-pattern__badge">ゆえクリ</div>
-          <DiagramFrame titleId="yue-title" descriptionId="yue-description">
-            <path
-              d="M58 67 L58 169 L99 67 L99 169 L140 67 L140 169 L181 67 L181 169 L222 67 L222 169 L263 67 L263 169"
-              className="suture-pattern__thread"
-            />
-            <path d="M58 169 L263 169" className="suture-pattern__conjunctiva-thread" />
-            {yuePoints.map((x) => (
-              <g key={x}>
-                <circle cx={x} cy="67" r="5" className="suture-pattern__point" />
-                <circle cx={x} cy="169" r="5" className="suture-pattern__conjunctiva-point" />
-              </g>
-            ))}
-          </DiagramFrame>
+          <Image
+            className="suture-pattern__cross-section"
+            src="/maibotsu-conjunctival-suture.webp"
+            alt="ゆえクリの埋没法の断面図。赤い糸が結膜側の3か所を水平に通り、皮膚側で結ばれます。"
+            width={1536}
+            height={1024}
+            unoptimized
+          />
           <figcaption>
             <strong>自然癒着法6往復＋結膜側横通し</strong>
             <span>6か所を往復し、さらに裏側（結膜側）を横方向につなぐ設計。</span>
