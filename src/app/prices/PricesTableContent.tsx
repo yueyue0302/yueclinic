@@ -44,6 +44,7 @@ type PriceTableRow = {
 const categories = pricesData.categories as PriceCategory[];
 const menuDetails = menuDetailsData as Record<string, MenuDetails>;
 const archivedPriceRowIds = new Set([
+  'uwamabuta_dasshi_in_futae',
   'tain_basshi_sekkai',
   'tain_basshi_maibotsu',
   'tain_basshi_korea',
