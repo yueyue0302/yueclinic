@@ -41,7 +41,6 @@ export default function ReceiptPrintPage() {
   const [receiptNumber, setReceiptNumber] = useState('');
   const [issueDate, setIssueDate] = useState(today);
   const [recipientName, setRecipientName] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('現金');
   const [purpose, setPurpose] = useState('美容医療施術代');
   const [items, setItems] = useState<ReceiptItem[]>([
     createItem(1),
@@ -85,7 +84,6 @@ export default function ReceiptPrintPage() {
     setReceiptNumber('');
     setIssueDate(today());
     setRecipientName('');
-    setPaymentMethod('現金');
     setPurpose('美容医療施術代');
     setItems([createItem(1), createItem(2), createItem(3)]);
     setRemarks(defaultRemarks);
@@ -234,17 +232,6 @@ export default function ReceiptPrintPage() {
                   onChange={(event) => setIssueDate(event.target.value)}
                 />
                 <span className="receipt-print-value">{formatDate(issueDate)}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>支払方法</dt>
-              <dd>
-                <input
-                  aria-label="支払方法"
-                  value={paymentMethod}
-                  onChange={(event) => setPaymentMethod(event.target.value)}
-                  placeholder="現金"
-                />
               </dd>
             </div>
           </dl>
