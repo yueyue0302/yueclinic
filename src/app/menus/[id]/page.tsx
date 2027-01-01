@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import BrowFeeInclusions from '../../../components/BrowFeeInclusions';
+import { browAdditionalCare, browFeeSummary, monitorConditionsById } from '../../../lib/treatmentInfo';
 import pricesData from '../../../../data/prices.json';
 import menuDetailsData from '../../../../data/menuDetails.json';
 import MaibotsuSutureComparison from '../../../components/MaibotsuSutureComparison';
@@ -31,26 +33,6 @@ interface MenuDetails {
   priceSimulation?: string;
   footerNote?: string;
 }
-
-const monitorConditionsById: Record<string, string> = {
-  futae_maibotsu: '術後1〜2か月で写真撮影にご来院いただける方',
-  kuma_tori: '術後3か月で写真撮影にご来院いただける方',
-  ura_dasshi: '術後3か月で写真撮影にご来院いただける方',
-  ura_hamura: '術後3か月で写真撮影にご来院いただける方',
-  omote_hamura: '術後3か月で写真撮影にご来院いただける方',
-  shita_ganken: '術後3か月で写真撮影にご来院いただける方',
-  mayushita_sekka: '術後3か月で写真撮影にご来院いただける方',
-  ganken_masaki: '術後2か月・4か月で写真撮影にご来院いただける方',
-  sekkai_ganken: '術後2か月・4か月で写真撮影にご来院いただける方',
-  scarless_futae: '術後2か月・4か月で写真撮影にご来院いただける方',
-  scarless_ganken: '術後2か月・4か月で写真撮影にご来院いただける方',
-  ura_ganken: '術後2か月・4か月で写真撮影にご来院いただける方',
-  megashira_sekkai: '術後2か月で写真撮影にご来院いただける方',
-  mejiri_sekka: '術後2か月で写真撮影にご来院いただける方',
-  tareme_keisei: '術後2か月で写真撮影にご来院いただける方',
-  mejiri_jintai: '術後2か月で写真撮影にご来院いただける方',
-  mejiri_tareme: '術後2か月で写真撮影にご来院いただける方',
-};
 
 // Define the static paths so Next.js knows what dynamic pages to build
 export async function generateStaticParams() {
@@ -89,7 +71,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     return {
       title: '眉下切開｜症例数500件・まぶたのたるみ取り',
       description:
-        '市川・本八幡・船橋エリアで眉下切開を相談するならyueclinic。症例数500件、顕微鏡下縫合、ROOF・眼窩脂肪・眼輪筋処理込み。元の二重ラインを大きく変えず、まぶたのかぶさりを自然に軽くします。',
+        `市川・本八幡・船橋エリアで眉下切開を相談するならyueclinic。症例数500件。${browFeeSummary}`,
       alternates: {
         canonical: '/menus/mayushita_sekka',
       },
@@ -167,12 +149,14 @@ export default async function MenuDetail({ params }: { params: { id: string } })
   const feeQuestions = [
     {
       question: `${itemData.name}の表示料金には何が含まれますか？`,
-      answer: '診察料・麻酔代・薬代・院長指名料・消費税を含む金額です。当院で行った手術の抜糸が必要な場合、その抜糸代も含まれます。',
+      answer: itemData.id === 'mayushita_sekka'
+        ? '診察料・麻酔代・薬代・院長指名料・当院での抜糸代・消費税が含まれます。麻酔時の痛みに配慮し、全例でカニューレを使います。縫合に使う手術用顕微鏡の使用料も別途かかりません。'
+        : '診察料・麻酔代・薬代・院長指名料・消費税を含む金額です。当院で行った手術の抜糸が必要な場合、その抜糸代も含まれます。',
     },
     itemData.id === 'mayushita_sekka'
       ? {
-          question: '眉下切開で脂肪や筋肉を処理すると、追加料金がかかりますか？',
-          answer: '眉下切開の際に、まぶたの厚みに応じて行う脂肪（ROOF・眼窩脂肪）や眼輪筋の処理は、施術料金に含まれます。処理が必要かどうかは診察で判断します。',
+          question: '眉下切開で脂肪や筋肉の調整をすると、追加料金がかかりますか？',
+          answer: `追加料金はかかりません。${browAdditionalCare}は、まぶたの状態に応じて医師が必要と判断した場合に行い、眉下切開の料金に含まれます。`,
         }
       : {
           question: '二重埋没法と一緒に上まぶたの脂肪を取る場合、料金はどうなりますか？',
@@ -194,7 +178,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
     '@type': 'MedicalProcedure',
     name: itemData.name,
     url: `https://yueclinic.com/menus/${itemData.id}`,
-    description: details.catchphrase,
+    description: itemData.id === 'mayushita_sekka' ? browFeeSummary : details.catchphrase,
     howPerformed: details.details,
     preparation: '診察・カウンセリングで適応、リスク、ダウンタイム、費用を確認します。',
     possibleComplication: details.risks,
@@ -215,7 +199,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
     offers: {
       '@type': 'Offer',
       price: itemData.price,
-      description: monitorCondition ? `${priceLabel}（${monitorCondition}）` : priceLabel,
+      description: monitorCondition ? `${priceLabel}。モニター撮影は${monitorCondition}` : priceLabel,
       priceCurrency: 'JPY',
       url: `https://yueclinic.com/menus/${itemData.id}`,
       availability: 'https://schema.org/InStock',
@@ -243,6 +227,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
             症例写真にご協力いただける方が対象です。適応や条件はカウンセリングで確認します。
           </p>
         )}
+        {itemData.id === 'mayushita_sekka' && <BrowFeeInclusions />}
       </div>
 
       {/* Hero Illustration - temporarily hidden
@@ -272,9 +257,11 @@ export default async function MenuDetail({ params }: { params: { id: string } })
       */}
       
       <div className="column-post__content" style={{ background: '#fff', padding: '0', borderRadius: '12px' }}>
-        <h2 style={{ fontSize: '1.4rem', color: 'var(--color-button)', borderLeft: '4px solid var(--color-button)', paddingLeft: '1rem', marginBottom: '1.5rem', lineHeight: '1.5' }}>
-          {details.catchphrase}
-        </h2>
+        {details.catchphrase && (
+          <h2 style={{ fontSize: '1.4rem', color: 'var(--color-button)', borderLeft: '4px solid var(--color-button)', paddingLeft: '1rem', marginBottom: '1.5rem', lineHeight: '1.5' }}>
+            {details.catchphrase}
+          </h2>
+        )}
 
 
         {details.targets && details.targets.length > 0 && (
@@ -356,7 +343,7 @@ export default async function MenuDetail({ params }: { params: { id: string } })
             </div>
             {monitorCondition && (
               <p style={{ margin: '0.8rem 0 0', color: '#666', fontSize: '0.88rem', lineHeight: 1.7 }}>
-                <span style={{ fontWeight: 700, color: '#5f5a54' }}>モニター条件：</span>
+                <span style={{ fontWeight: 700, color: '#5f5a54' }}>モニター撮影</span>{' '}
                 {monitorCondition}
               </p>
             )}

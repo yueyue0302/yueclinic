@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { browFeeSummary } from '../../lib/treatmentInfo';
+import MonitorSchedule from '../../components/MonitorSchedule';
 
 export const metadata: Metadata = {
   title: 'よくある質問',
@@ -32,11 +34,10 @@ export default function FAQ() {
           </div>
         </details>
         <details className="faq-item">
-          <summary className="faq-question">モニターは誰でもなれますか？</summary>
+          <summary className="faq-question">モニターの条件と撮影回数を教えてください。</summary>
           <div className="faq-answer">
-            厳しいモニター審査等はありません。ご希望される方は、基本的にどなたでもモニター価格にてご案内が可能となっております。<br />
-            約１ヶ月後に一度お写真を撮りにきていただきます<br />
-            （切開手術は３ヶ月後など もう一度撮りにきていただきます）
+            モニター価格は症例写真の撮影にご協力いただける方が対象です。適応や条件はカウンセリングで確認します。撮影の時期と回数は施術によって異なります。
+            <MonitorSchedule />
           </div>
         </details>
         <details className="faq-item">
@@ -68,6 +69,7 @@ export default function FAQ() {
           <summary className="faq-question">表示料金以外に追加費用はありますか？</summary>
           <div className="faq-answer">
             基本的に針糸代・麻酔代・保証など、施術に必要なものはメニュー料金に含めています。診察で別の施術が適していると判断した場合は、理由と総額を事前に説明します。
+            <p style={{ marginTop: '0.75rem' }}>眉下切開では、{browFeeSummary}</p>
           </div>
         </details>
         <details className="faq-item">

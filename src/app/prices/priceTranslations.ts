@@ -119,7 +119,7 @@ export const translatedRows: Record<'en' | 'zh', Record<string, TranslatedPriceR
     },
     mayushita_sekka: {
       name: 'Brow lift (sub-brow excision)',
-      summary: 'Removes excess upper-eyelid skin through an incision placed along the lower edge of the eyebrow.',
+      summary: 'The fee includes anesthesia administered with a cannula and suturing under a surgical microscope in every case. When indicated, ROOF excision, orbital fat adjustment, orbicularis muscle adjustment and an orbicularis muscle flap lift are also included.',
     },
     ura_dasshi: {
       name: 'Transconjunctival fat removal',
@@ -199,7 +199,7 @@ export const translatedRows: Record<'en' | 'zh', Record<string, TranslatedPriceR
     },
     mayushita_sekka: {
       name: '眉下切口提眉术',
-      summary: '沿眉毛下缘切开并去除多余的上眼睑皮肤，改善眼皮遮盖和松弛。',
+      summary: '每例均使用钝针进行麻醉，并在手术显微镜下缝合。费用还包括医生根据眼睑情况判断需要进行的眉下脂肪（ROOF）切除、眶内脂肪调整、眼轮匝肌调整及眼轮匝肌瓣提升。',
     },
     ura_dasshi: {
       name: '经结膜眼袋脂肪去除',

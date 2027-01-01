@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import BrowFeeInclusions from '../../components/BrowFeeInclusions';
+import MonitorSchedule from '../../components/MonitorSchedule';
+import { browFeeSummary } from '../../lib/treatmentInfo';
 import PriceRevisionNotice, { PriceRevisionNote } from '../../components/PriceRevisionNotice';
 import { priceRevision } from '../../lib/priceRevision';
 import pricesData from '../../../data/prices.json';
@@ -288,7 +291,9 @@ function tableRowsForItem(item: PriceItem): PriceTableRow[] {
       id: item.id,
       name: item.name,
       parentName: item.description || undefined,
-      summary: details.catchphrase || item.description || '詳しい適応はカウンセリングで確認します。',
+      summary: item.id === 'mayushita_sekka'
+        ? browFeeSummary
+        : details.catchphrase || item.description || '詳しい適応はカウンセリングで確認します。',
       price: yen(item.price, item.priceSuffix),
       priceLabel: priceLabel(item),
       usualPrice: normalPrice(details),
@@ -367,6 +372,13 @@ export default function PricesTableContent({ includeArchivedRows = false, locale
         <div style={{ fontSize: '0.78rem', color: '#777', marginTop: '0.25rem', lineHeight: 1.6 }}>
           {copy.campaignCondition}
         </div>
+        {locale === 'ja' && <BrowFeeInclusions />}
+        {locale === 'ja' && (
+          <details style={{ marginTop: '0.8rem', textAlign: 'left', fontSize: '0.88rem', lineHeight: 1.75 }}>
+            <summary style={{ cursor: 'pointer' }}>モニター撮影の時期・回数</summary>
+            <MonitorSchedule />
+          </details>
+        )}
       </div>
 
       <PriceRevisionNotice locale={locale} />
