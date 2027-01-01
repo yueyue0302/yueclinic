@@ -538,6 +538,62 @@ a:hover {
   color: #bbb;
 }
 
+/* Access notes above the fixed reservation button */
+.menu-access-note {
+  margin-top: 2rem;
+  padding-bottom: 4rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.9;
+  color: #666;
+}
+
+.menu-access-note a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.station-times {
+  margin-top: 0.75rem;
+  padding-bottom: 5rem;
+}
+
+.station-times summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+}
+
+.station-times table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+}
+
+.station-times caption,
+.station-times h3 {
+  text-align: left;
+  font-size: inherit;
+  padding: 1rem 0 0.35rem;
+  font-weight: 500;
+}
+
+.station-times th,
+.station-times td {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-accent-light);
+  font-weight: 400;
+}
+
+.station-times tr > :last-child {
+  text-align: right;
+}
+
+.station-times dt {
+  margin-top: 0.5rem;
+  color: var(--color-text);
+}
+
 /* Floating Reservation */
 .floating-reserve {
   position: fixed;

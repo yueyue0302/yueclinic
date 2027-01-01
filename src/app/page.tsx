@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import PriceRevisionNotice, { PriceRevisionNote } from '../components/PriceRevisionNotice';
 import { priceRevision, yen } from '../lib/priceRevision';
 import pricesData from '../../data/prices.json';
 import Link from 'next/link';
@@ -74,7 +73,7 @@ export default function Home() {
         <h2 className="section__title" style={{ marginBottom: '1rem' }}>メニュー・料金</h2>
         <div style={{ maxWidth: '720px', margin: '0 auto 1.35rem', border: '1px solid var(--color-accent-light)', borderRadius: '8px', background: '#fff', padding: '0.95rem 1rem', textAlign: 'center', color: '#4a433b' }}>
           <div style={{ fontSize: '0.82rem', color: 'var(--color-button)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '0.25rem' }}>
-            2027年2月以降のご相談｜モニター価格
+            モニター価格
           </div>
           <div style={{ fontSize: '1.02rem', fontWeight: 700 }}>
             二重埋没法 {yen(priceRevision.items.futae_maibotsu.current)} ／ 眉下切開 {yen(priceRevision.items.mayushita_sekka.current)}
@@ -83,7 +82,6 @@ export default function Home() {
             症例写真にご協力いただける方が対象です。適応や条件はカウンセリングで確認します。
           </div>
         </div>
-        <PriceRevisionNotice />
         <div className="price-list fade-in">
           {(pricesData.categories as HomePriceCategory[]).map((category) => (
             <div key={category.id} className="price-category">
@@ -118,7 +116,6 @@ export default function Home() {
                         </svg>
                       </div>
                     </div>
-                    <PriceRevisionNote id={item.id} suffix={item.priceSuffix} />
                   </Link>
                 ))}
               </div>

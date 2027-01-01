@@ -429,6 +429,12 @@ export default async function MenuDetail({ params }: { params: { id: string } })
           料金表へ戻る
         </Link>
       </div>
+      {isPriorityMenu && (
+        <p className="menu-access-note">
+          千葉県市川市・鬼越駅から徒歩20秒。{' '}
+          <Link href="/access#station-times">本八幡・船橋などからの所要時間</Link>
+        </p>
+      )}
     </article>
   );
 }

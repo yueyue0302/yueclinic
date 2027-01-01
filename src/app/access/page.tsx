@@ -44,6 +44,24 @@ const routePhotos = [
   },
 ];
 
+const localTrains = [
+  ['京成八幡駅', '1駅', '約1〜2分'],
+  ['京成中山駅', '1駅', '約1〜2分'],
+  ['市川真間駅', '3駅', '約4〜5分'],
+  ['京成西船駅', '3駅', '約8分'],
+  ['京成小岩駅', '6駅', '約9分'],
+  ['京成船橋駅', '5駅', '約12分'],
+  ['京成津田沼駅', '9駅', '約19分'],
+];
+
+const transferRoutes = [
+  ['錦糸町駅', '約30分', 'JR総武線各駅停車で本八幡駅へ。京成八幡駅まで歩き、京成本線に乗り換えます。'],
+  ['東京駅', '約40分', 'JR総武線快速で市川駅へ。各駅停車で本八幡駅まで行き、京成八幡駅から京成本線に乗ります。'],
+  ['松戸駅', '約40分', 'JR常磐線各駅停車で金町駅へ。京成金町駅から京成金町線に乗り、京成高砂駅で京成本線に乗り換えます。'],
+  ['千葉駅', '約50分', '京成千葉駅まで歩き、京成千葉線で京成津田沼駅へ。京成本線に乗り換えます。'],
+  ['新宿駅', '約55分', '都営新宿線で本八幡駅へ。京成八幡駅まで歩き、京成本線に乗り換えます。'],
+];
+
 export default function AccessPage() {
   const breadcrumbStructuredData = {
     '@context': 'https://schema.org',
@@ -82,7 +100,7 @@ export default function AccessPage() {
           鬼越駅からの行き方
         </h2>
         <p style={{ lineHeight: 1.8, color: '#555', maxWidth: '720px', margin: '0 auto 1.5rem', textAlign: 'left' }}>
-          改札を出てからビル入口まではすぐです。写真の順に、駅からビル前、階段へお進みください。
+          鬼越駅の改札からビル入口まで徒歩20秒です。写真の順に、駅からビル前、階段へお進みください。
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
           {routePhotos.map((photo) => (
@@ -154,6 +172,31 @@ export default function AccessPage() {
           </Link>
           をご確認ください。
         </p>
+        <details id="station-times" className="station-times">
+          <summary>主要駅から鬼越駅までの所要時間</summary>
+          <p>京成本線の普通列車にご乗車ください。時間は日中の目安で、列車や乗り継ぎによって変わります。</p>
+          <table>
+            <caption>乗り換えなしで来られる駅</caption>
+            <thead>
+              <tr><th scope="col">出発駅</th><th scope="col">駅数</th><th scope="col">乗車時間</th></tr>
+            </thead>
+            <tbody>
+              {localTrains.map(([station, stops, time]) => (
+                <tr key={station}><th scope="row">{station}</th><td>{stops}</td><td>{time}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p>JR本八幡駅からは京成八幡駅、JR下総中山駅からは京成中山駅、JR船橋駅からは京成船橋駅までの徒歩時間が別途かかります。</p>
+          <h3>乗り換えを含む所要時間の目安</h3>
+          <dl>
+            {transferRoutes.map(([station, time, route]) => (
+              <div key={station}>
+                <dt>{station}から{time}</dt>
+                <dd>{route}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </aside>
     </article>
   );
